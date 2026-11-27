@@ -1,120 +1,175 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gamer Egér Nyereményjáték - 2x Nyertes!</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body { background-color: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        .glow { box-shadow: 0 0 25px rgba(99, 102, 241, 0.4); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egér-sorsolás: 2 egér, 2 nyertes</title>
+<style>
+  :root {
+    --bg: #dde4de;
+    --paper: #f6f7f3;
+    --ink: #1b2420;
+    --muted: #55605a;
+    --accent: #1f4fa3;
+    --accent-ink: #ffffff;
+    --ok: #1d6b3a;
+    --err: #a3261f;
+    --line: #1b2420;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    margin: 0 0 .75rem;
+    max-width: 14em;
+  }
+  h2 { font-size: 1.15rem; margin: 0 0 .5rem; }
+  .lead { font-size: 1.1rem; color: var(--muted); max-width: 36em; margin: 0 0 2rem; }
+
+  .prizes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .prize { background: var(--paper); border: 2px solid var(--line); border-radius: 4px; margin: 0; }
+  .prize .ph {
+    aspect-ratio: 4 / 3; background: #c9d1cb; display: flex; align-items: center; justify-content: center;
+    border-bottom: 2px solid var(--line); overflow: hidden; color: var(--muted); font-size: .9rem;
+  }
+  .prize img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .prize figcaption { padding: .75rem 1rem 1rem; }
+  .prize strong { display: block; font-size: 1.05rem; }
+  .prize span { color: var(--muted); font-size: .92rem; }
+  .rule { color: var(--muted); font-size: .95rem; margin: 0 0 2rem; }
+
+  .video { margin-bottom: 2rem; aspect-ratio: 16 / 9; border: 2px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .video iframe { width: 100%; height: 100%; border: 0; }
+
+  .stats { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; margin-bottom: 2rem; }
+  .stat { background: var(--paper); border: 2px solid var(--line); border-radius: 4px; padding: .9rem 1rem; }
+  .stat .label { color: var(--muted); font-size: .9rem; }
+  .stat .value { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .stat .note { color: var(--muted); font-size: .8rem; }
+
+  form { background: var(--paper); border: 2px solid var(--line); border-radius: 4px; padding: 1.25rem; }
+  label { display: block; font-weight: 600; margin-bottom: .35rem; }
+  input[type=text] {
+    width: 100%; font: inherit; padding: .7rem .8rem; background: #fff; color: var(--ink);
+    border: 2px solid var(--line); border-radius: 4px;
+  }
+  .hint { color: var(--muted); font-size: .88rem; margin: .4rem 0 1rem; }
+  .consent { display: flex; gap: .6rem; align-items: flex-start; font-size: .9rem; color: var(--muted); margin-bottom: 1rem; }
+  .consent input { margin-top: .25rem; width: 1.1rem; height: 1.1rem; accent-color: var(--accent); flex: none; }
+  button {
+    font: inherit; font-weight: 700; cursor: pointer; padding: .75rem 1.25rem; border-radius: 4px;
+    border: 2px solid var(--line); background: var(--accent); color: var(--accent-ink);
+  }
+  button:hover:not(:disabled) { background: #173f85; }
+  button.secondary { background: var(--paper); color: var(--ink); }
+  button.secondary:hover:not(:disabled) { background: #e6e9e3; }
+  button:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .msg { margin-top: 1rem; padding: .8rem 1rem; border: 2px solid; border-radius: 4px; background: var(--paper); }
+  .msg.ok { border-color: var(--ok); color: var(--ok); }
+  .msg.err { border-color: var(--err); color: var(--err); }
+  .hidden { display: none !important; }
+
+  #admin { margin-top: 3rem; padding-top: 1.5rem; border-top: 2px dashed var(--muted); }
+  #winners { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .5rem; }
+  #winners li { background: var(--paper); border: 2px solid var(--line); border-radius: 4px; padding: .7rem 1rem; }
+  .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+
+  @media (max-width: 620px) {
+    .prizes, .stats { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-center p-4">
+<body>
+<main>
 
-    <div class="max-w-2xl w-full bg-slate-800/90 border border-slate-700 rounded-2xl p-6 md:p-10 glow">
-        
-        <!-- Fejléc -->
-        <div class="text-center mb-8">
-            <span class="bg-indigo-600 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Ingyenes Nyereményjáték</span>
-            <h1 class="text-3xl md:text-4xl font-extrabold mt-3 bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
-                Nyerj egyet a 2 db Gamer Egér közül!
-            </h1>
-            <p class="text-slate-400 mt-2">Add meg az adataidat, és vegyél részt a sorsoláson teljesen ingyen.</p>
-        </div>
+  <h1>Két egér, két nyertes</h1>
+  <p class="lead">Barátok közti nyereményjáték. Írd be a neved, és ha a sorsoláskor téged húznak, az egyik egér a tiéd. Ingyenes, nincs több teendő.</p>
 
-        <!-- Termék Kép és Opcionális Videó -->
-        <div class="mb-8 space-y-4">
-            <div class="relative rounded-xl overflow-hidden border border-slate-700 bg-slate-900 flex justify-center">
-                <!-- CSERÉLD LE A KÉP LINKJÉT A SAJÁTODRA -->
-                <img src="eger.jpg" 
-                     alt="Nyeremény Gamer Egér" 
-                     class="max-h-72 object-cover w-full">
-                <div class="absolute bottom-3 right-3 bg-slate-900/80 backdrop-blur px-3 py-1 rounded-lg text-sm font-semibold text-cyan-400 border border-cyan-500/30">
-                    🎁 2 db kerül kisorsolásra!
-                </div>
-            </div>
+  <!-- Nyeremények: cseréld a mouse1.jpg és mouse2.jpg fájlokat a saját képeidre (ugyanabba a mappába, ahol az index.html van) -->
+  <div class="prizes">
+    <figure class="prize">
+      <div class="ph"><img src="mouse1.jpg" alt="Az első nyereményegér" onerror="this.remove(); this.parentNode.textContent='mouse1.jpg'"></div>
+      <figcaption>
+        <strong>1. egér</strong>
+        <span>Ide írd az egér típusát.</span>
+      </figcaption>
+    </figure>
+    <figure class="prize">
+      <div class="ph"><img src="mouse2.jpg" alt="A második nyereményegér" onerror="this.remove(); this.parentNode.textContent='mouse2.jpg'"></div>
+      <figcaption>
+        <strong>2. egér</strong>
+        <span>Ide írd az egér típusát.</span>
+      </figcaption>
+    </figure>
+  </div>
+  <p class="rule">Két külön nyertest sorsolunk: az első kihúzott nevű játékos az 1. egeret, a második a 2. egeret kapja.</p>
 
-            <!-- OPCIONÁLIS VIDEÓ: Ha szeretnél videót, töröld ki a '<!--' és '-->' jeleket alóluk! -->
-            <!--
-            <div class="aspect-video rounded-xl overflow-hidden border border-slate-700">
-                <iframe class="w-full h-full" src="https://www.youtube.com/embed/VIDEÓ_ID_IDE" frameborder="0" allowfullscreen></iframe>
-            </div>
-            -->
-        </div>
+  <!-- OPCIONÁLIS VIDEÓ: ha szeretnél bemutató videót, töröld ki az alábbi blokk körüli megjegyzésjeleket, és írd be a YouTube videó azonosítóját.
+  <div class="video">
+    <iframe src="https://www.youtube.com/embed/VIDEO_ID_IDE" title="Az egerek bemutatója" allowfullscreen loading="lazy"></iframe>
+  </div>
+  -->
 
-        <!-- Statisztika és Visszaszámláló -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-            <!-- Jelentkezők száma -->
-            <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-4 text-center flex flex-col justify-center">
-                <span class="text-slate-400 text-sm uppercase tracking-wider">Eddigi jelentkezők</span>
-                <span id="participant-count" class="text-4xl font-black text-cyan-400 mt-1">...</span>
-                <span class="text-xs text-slate-500 mt-1">A nevek a sorsolásig rejtve maradnak</span>
-            </div>
-
-            <!-- Visszaszámláló -->
-            <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-4 text-center flex flex-col justify-center">
-                <span class="text-slate-400 text-sm uppercase tracking-wider">Sorsolásig hátralévő idő</span>
-                <div id="countdown" class="text-2xl font-bold text-indigo-400 mt-2 font-mono">
-                    Betöltés...
-                </div>
-            </div>
-        </div>
-
-        <!-- Jelentkezési űrlap -->
-        <form id="giveaway-form" class="space-y-4">
-            <div>
-                <label class="block text-sm font-medium text-slate-300 mb-1">Teljes neved (vagy beceneved)</label>
-                <input type="text" id="name" required placeholder="Pl. Kovács János"
-                       class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-indigo-500">
-            </div>
-
-            <div>
-                <label class="block text-sm font-medium text-slate-300 mb-1">E-mail címed (ide küldjük az értesítést, ha nyertél)</label>
-                <input type="email" id="email" required placeholder="pelda@email.hu"
-                       class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-indigo-500">
-            </div>
-
-            <div class="flex items-start gap-2 pt-1">
-                <input type="checkbox" id="gdpr" required class="mt-1 rounded bg-slate-900 border-slate-700 text-indigo-600">
-                <label for="gdpr" class="text-xs text-slate-400">
-                    Elfogadom a játékszabályzatot és hozzájárulok, hogy az adataimat kizárólag a sorsolás és a nyeremény átadása céljából kezeljék.
-                </label>
-            </div>
-
-            <button type="submit" id="submit-btn"
-                    class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 font-bold text-white shadow-lg transition transform active:scale-95">
-                Jelentkezem a sorsolásra!
-            </button>
-        </form>
-
-        <!-- Visszajelző üzenet és Megosztás gomb (alapból rejtett) -->
-        <div id="status-message" class="hidden mt-6 p-4 rounded-xl text-center"></div>
-
-        <div id="share-box" class="hidden mt-4 text-center">
-            <button onclick="copyLink()" class="text-sm bg-slate-700 hover:bg-slate-600 text-slate-200 px-4 py-2 rounded-lg transition">
-                🔗 Játék linkjének másolása (Oszd meg barátaiddal!)
-            </button>
-        </div>
-
-        <!-- TITKOS ADMIN SORSOLÓ PANEL (Csak ?admin=true esetén látszik) -->
-        <div id="admin-panel" class="hidden mt-10 pt-6 border-t border-slate-700">
-            <h3 class="text-lg font-bold text-amber-400 mb-2">👑 Admin Sorsoló Panel</h3>
-            <p class="text-xs text-slate-400 mb-4">Kattints a gombra 2 véletlenszerű nyertes kisorsolásához az adatbázisból.</p>
-            <button id="draw-btn" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2 px-4 rounded-lg">
-                🎲 2 Nyertes Kisorsolása
-            </button>
-            <div id="winners-result" class="mt-4 space-y-2 text-sm"></div>
-        </div>
-
+  <div class="stats">
+    <div class="stat">
+      <div class="label">Eddig jelentkezett</div>
+      <div class="value" id="count">…</div>
+      <div class="note">A nevek nem nyilvánosak.</div>
     </div>
+    <div class="stat">
+      <div class="label">Jelentkezés vége</div>
+      <div class="value" id="countdown">…</div>
+      <div class="note" id="end-note"></div>
+    </div>
+  </div>
 
-    <!-- Firebase SDK betöltése -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, doc, setDoc, getDoc, updateDoc, increment, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+  <form id="form" novalidate>
+    <label for="name">A neved</label>
+    <input type="text" id="name" maxlength="60" autocomplete="name" placeholder="Pl. Kovács János" required>
+    <p class="hint">Annyit írj, amiről a barátaid felismernek. Egy névvel egyszer lehet jelentkezni.</p>
+    <label class="consent">
+      <input type="checkbox" id="consent" required>
+      <span>Hozzájárulok, hogy a nevemet kizárólag a sorsolásra használják, és a sorsolás után törölhessék.</span>
+    </label>
+    <button type="submit" id="submit">Jelentkezem</button>
+    <div id="msg" class="msg hidden" role="status" aria-live="polite"></div>
+  </form>
 
-        // 1. IDE MÁSOLD A SAJÁT FIREBASE CONFIGODAT:
+  <p id="share" class="hidden" style="margin-top:1rem">
+    <button type="button" class="secondary" id="copy">Link másolása</button>
+  </p>
+
+  <!-- Admin: csak a ?admin=true címen látszik -->
+  <section id="admin" class="hidden">
+    <h2>Sorsolás (admin)</h2>
+    <p class="hint">A jelentkezések listáját csak a Firebase szabályokban megadott e-mail-cím olvashatja. Jelentkezz be vele, utána húzhatsz.</p>
+    <div class="row">
+      <button type="button" id="login" class="secondary">Belépés Google-fiókkal</button>
+      <button type="button" id="draw" disabled>Két nyertes kisorsolása</button>
+    </div>
+    <p id="admin-info" class="hint"></p>
+    <ul id="winners"></ul>
+  </section>
+
+</main>
+
+<script type="module">
+/* ==========================================================================
+   1. ÁLLÍTSD BE: Firebase konfiguráció
+   Firebase Console → Project settings → Your apps → Web app → SDK setup
+   ========================================================================== */
         const firebaseConfig = {
   apiKey: "AIzaSyBK_Qc_a65t2xOr6TI8Z5_lt7xHQGFMOmk",
   authDomain: "my-mc-launcher-server.firebaseapp.com",
@@ -125,136 +180,205 @@
   measurementId: "G-CP7XWS7MWD"
 };
 
-        // 2. IDE ÁLLÍTSD BE A SORSOLÁS IDŐPONTJÁT (ÉV-HÓNAP-NAP T ÓRA:PERC:MÁSODPERC):
-        const END_DATE = new Date("2026-12-10T20:00:00").getTime();
+/* ==========================================================================
+   2. ÁLLÍTSD BE: a jelentkezés vége (helyi idő; a +01:00 a magyar téli idő)
+   Formátum: ÉÉÉÉ-HH-NNTÓÓ:PP:MM+01:00
+   ========================================================================== */
+const END_DATE = new Date("2026-12-10T20:00:00+01:00").getTime();
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+/* --------------------------------------------------------------------------
+   Firestore biztonsági szabályok (Firebase Console → Firestore → Rules).
+   Cseréld le az e-mail-címet a sajátodra, a dátumot a végidőre (UTC):
 
-        // --- VISSZASZÁMLÁLÓ LOGIKA ---
-        const countdownEl = document.getElementById("countdown");
-        const formEl = document.getElementById("giveaway-form");
-        const submitBtn = document.getElementById("submit-btn");
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{db}/documents {
+       match /entries/{id} {
+         allow create: if request.time < timestamp.date(2026, 12, 10)
+                       && request.resource.data.keys().hasOnly(['name', 'createdAt'])
+                       && request.resource.data.name is string
+                       && request.resource.data.name.size() >= 2
+                       && request.resource.data.name.size() <= 60;
+         allow read: if request.auth != null
+                     && request.auth.token.email == 'te@example.com';
+         allow update, delete: if false;
+       }
+       match /stats/counter {
+         allow read: if true;
+         allow create: if request.resource.data.total == 1;
+         allow update: if request.resource.data.total == resource.data.total + 1;
+       }
+     }
+   }
+   -------------------------------------------------------------------------- */
 
-        const timer = setInterval(() => {
-            const now = new Date().getTime();
-            const distance = END_DATE - now;
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import {
+  getFirestore, doc, collection, getDocs, onSnapshot, writeBatch, increment, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-            if (distance < 0) {
-                clearInterval(timer);
-                countdownEl.innerHTML = "<span class='text-rose-400'>A jelentkezés lezárult!</span>";
-                submitBtn.disabled = true;
-                submitBtn.classList.add("opacity-50", "cursor-not-allowed");
-                submitBtn.innerText = "Lezárult";
-                return;
-            }
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+const $ = (id) => document.getElementById(id);
+const form = $("form"), nameEl = $("name"), consentEl = $("consent"), submitBtn = $("submit"), msgEl = $("msg");
 
-            countdownEl.innerText = `${days}n ${hours}ó ${minutes}p ${seconds}mp`;
-        }, 1000);
+function showMsg(text, kind) {
+  msgEl.textContent = text;
+  msgEl.className = "msg " + kind;
+}
 
-        // --- ÉLŐ SZÁMLÁLÓ FIGYELÉSE ---
-        const counterRef = doc(db, "stats", "counter");
-        onSnapshot(counterRef, (docSnap) => {
-            if (docSnap.exists()) {
-                document.getElementById("participant-count").innerText = docSnap.data().total || 0;
-            } else {
-                document.getElementById("participant-count").innerText = "0";
-            }
-        });
+/* ---------- Időzítő ---------- */
+let closed = false;
+$("end-note").textContent = new Date(END_DATE).toLocaleString("hu-HU", { dateStyle: "long", timeStyle: "short" });
 
-        // --- JELENTKEZÉS BEKÜLDÉSE ---
-        formEl.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const name = document.getElementById("name").value.trim();
-            const email = document.getElementById("email").value.trim().toLowerCase();
-            const statusEl = document.getElementById("status-message");
+function lockForm() {
+  closed = true;
+  nameEl.disabled = true;
+  consentEl.disabled = true;
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Lezárult";
+  $("countdown").textContent = "Lezárult";
+}
 
-            submitBtn.disabled = true;
-            submitBtn.innerText = "Feldolgozás...";
+function tick() {
+  const left = END_DATE - Date.now();
+  if (left <= 0) { lockForm(); return false; }
+  const d = Math.floor(left / 864e5);
+  const h = Math.floor(left % 864e5 / 36e5);
+  const m = Math.floor(left % 36e5 / 6e4);
+  const s = Math.floor(left % 6e4 / 1e3);
+  $("countdown").textContent = `${d} nap ${h} óra ${m} perc ${s} mp`;
+  return true;
+}
+if (tick()) {
+  const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000);
+}
 
-            try {
-                // Ellenőrizzük, hogy létezik-e már ez az e-mail
-                const entryRef = doc(db, "entries", email);
-                const entrySnap = await getDoc(entryRef);
+/* ---------- Élő számláló (csak szám) ---------- */
+onSnapshot(doc(db, "stats", "counter"),
+  (snap) => { $("count").textContent = snap.exists() ? (snap.data().total || 0) : 0; },
+  () => { $("count").textContent = "–"; }
+);
 
-                if (entrySnap.exists()) {
-                    throw new Error("Ezzel az e-mail címmel már jelentkeztél a játékra!");
-                }
+/* ---------- Név normalizálása dokumentumazonosítóvá ---------- */
+function normalizeName(raw) {
+  return raw
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")   // ékezetek le
+    .toLowerCase()
+    .trim()
+    .replace(/[^\p{L}\p{N}]+/gu, "-")                    // szóközök, jelek → kötőjel
+    .replace(/^-+|-+$/g, "");
+}
 
-                // Új jelentkező mentése
-                await setDoc(entryRef, {
-                    name: name,
-                    email: email,
-                    timestamp: new Date().toISOString()
-                });
+/* ---------- Jelentkezés ---------- */
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (closed || Date.now() >= END_DATE) { lockForm(); return; }
 
-                // Számláló növelése (+1)
-                await setDoc(counterRef, { total: increment(1) }, { merge: true });
+  const name = nameEl.value.trim().replace(/\s+/g, " ");
+  const id = normalizeName(name);
 
-                // Siker üzenet
-                formEl.classList.add("hidden");
-                statusEl.className = "mt-6 p-4 rounded-xl text-center bg-emerald-900/50 border border-emerald-500 text-emerald-200";
-                statusEl.innerHTML = `🎉 <strong>Sikeres jelentkezés, ${name}!</strong><br>Sok sikert a sorsoláshoz!`;
-                statusEl.classList.remove("hidden");
-                document.getElementById("share-box").classList.remove("hidden");
+  if (name.length < 2 || !id) { showMsg("Adj meg legalább két karakteres nevet.", "err"); return; }
+  if (!consentEl.checked) { showMsg("A jelentkezéshez el kell fogadnod a hozzájárulást.", "err"); return; }
 
-            } catch (error) {
-                statusEl.className = "mt-6 p-4 rounded-xl text-center bg-rose-900/50 border border-rose-500 text-rose-200";
-                statusEl.innerText = error.message || "Hiba történt a jelentkezés során.";
-                statusEl.classList.remove("hidden");
-                submitBtn.disabled = false;
-                submitBtn.innerText = "Jelentkezem a sorsolásra!";
-            }
-        });
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Küldés…";
 
-        // --- ADMIN SORSOLÁS (?admin=true) ---
-        const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.get('admin') === 'true') {
-            document.getElementById('admin-panel').classList.remove('hidden');
-            
-            document.getElementById('draw-btn').addEventListener('click', async () => {
-                const querySnapshot = await getDocs(collection(db, "entries"));
-                const participants = [];
-                querySnapshot.forEach((doc) => participants.push(doc.data()));
+  try {
+    // Egy atomi művelet: a bejegyzés létrehozása és a számláló növelése együtt sikerül vagy együtt bukik.
+    // Ha az azonosító már létezik, a szabályok megtagadják a "create"-et, így az egész kötegelt írás elbukik.
+    const batch = writeBatch(db);
+    batch.set(doc(db, "entries", id), { name, createdAt: serverTimestamp() });
+    batch.set(doc(db, "stats", "counter"), { total: increment(1) }, { merge: true });
+    await batch.commit();
 
-                if (participants.length < 2) {
-                    alert("Nincs elég jelentkező a 2 egér kisorsolásához!");
-                    return;
-                }
+    form.classList.add("hidden");
+    msgEl.classList.add("hidden");
+    $("share").classList.remove("hidden");
+    const ok = document.createElement("div");
+    ok.className = "msg ok";
+    ok.textContent = `Köszönjük, ${name}! A neved bekerült a sorsolásba.`;
+    form.insertAdjacentElement("afterend", ok);
+  } catch (err) {
+    console.error(err);
+    if (err.code === "permission-denied") {
+      showMsg("Ezzel a névvel már jelentkezett valaki, vagy a jelentkezés lezárult. Ha te vagy az, nincs több teendőd.", "err");
+    } else {
+      showMsg("Nem sikerült elküldeni. Ellenőrizd a kapcsolatot, és próbáld újra.", "err");
+    }
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Jelentkezem";
+  }
+});
 
-                // Kriptográfiailag biztonságos véletlenszerű keverés (Fisher-Yates + crypto)
-                for (let i = participants.length - 1; i > 0; i--) {
-                    const array = new Uint32Array(1);
-                    window.crypto.getRandomValues(array);
-                    const j = array[0] % (i + 1);
-                    [participants[i], participants[j]] = [participants[j], participants[i]];
-                }
+$("copy").addEventListener("click", async () => {
+  const url = location.origin + location.pathname;
+  try { await navigator.clipboard.writeText(url); $("copy").textContent = "Link a vágólapon"; }
+  catch { prompt("Másold ki a linket:", url); }
+});
 
-                const winner1 = participants[0];
-                const winner2 = participants[1];
+/* ---------- Admin (?admin=true) ---------- */
+if (new URLSearchParams(location.search).get("admin") === "true") {
+  $("admin").classList.remove("hidden");
 
-                document.getElementById('winners-result').innerHTML = `
-                    <div class="p-3 bg-slate-900 rounded border border-amber-500/50">
-                        🏆 <strong>1. Nyertes:</strong> ${winner1.name} (${winner1.email})
-                    </div>
-                    <div class="p-3 bg-slate-900 rounded border border-amber-500/50">
-                        🏆 <strong>2. Nyertes:</strong> ${winner2.name} (${winner2.email})
-                    </div>
-                `;
-            });
-        }
-    </script>
+  $("login").addEventListener("click", async () => {
+    try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+    catch (err) { $("admin-info").textContent = "A bejelentkezés nem sikerült: " + err.message; }
+  });
 
-    <script>
-        function copyLink() {
-            navigator.clipboard.writeText(window.location.href);
-            alert("Link vágólapra másolva!");
-        }
-    </script>
+  onAuthStateChanged(auth, (user) => {
+    $("draw").disabled = !user;
+    $("admin-info").textContent = user ? "Bejelentkezve: " + user.email : "";
+  });
+
+  // Elfogulatlan véletlen egész 0..max-1 (elutasításos mintavétel, hogy ne legyen modulo-torzítás)
+  function randInt(max) {
+    const buf = new Uint32Array(1);
+    const limit = Math.floor(0x100000000 / max) * max;
+    do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+    return buf[0] % max;
+  }
+
+  // Fisher–Yates keverés
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = randInt(i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  $("draw").addEventListener("click", async () => {
+    const list = $("winners");
+    list.replaceChildren();
+    try {
+      const snap = await getDocs(collection(db, "entries"));
+      const people = snap.docs.map((d) => d.data().name);
+      if (people.length < 2) {
+        $("admin-info").textContent = `Csak ${people.length} jelentkező van, legalább 2 kell.`;
+        return;
+      }
+      // Az azonosítók egyediek, így a keverés első két eleme két különböző ember.
+      const [w1, w2] = shuffle(people);
+      [["1. egér nyertese", w1], ["2. egér nyertese", w2]].forEach(([label, who]) => {
+        const li = document.createElement("li");
+        const b = document.createElement("strong");
+        b.textContent = label + ": ";
+        li.append(b, document.createTextNode(who));
+        list.append(li);
+      });
+      $("admin-info").textContent = `Sorsolva ${people.length} jelentkezőből.`;
+    } catch (err) {
+      $("admin-info").textContent = "A jelentkezők nem olvashatók. Ellenőrizd a bejelentkezést és a szabályokat.";
+      console.error(err);
+    }
+  });
+}
+</script>
 </body>
 </html>
