@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamer Egér Nyereményjáték - 2x Nyertes!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .glow { box-shadow: 0 0 25px rgba(99, 102, 241, 0.4); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+
+    <div class="max-w-2xl w-full bg-slate-800/90 border border-slate-700 rounded-2xl p-6 md:p-10 glow">
+        
+        <!-- Fejléc -->
+        <div class="text-center mb-8">
+            <span class="bg-indigo-600 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Ingyenes Nyereményjáték</span>
+            <h1 class="text-3xl md:text-4xl font-extrabold mt-3 bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
+                Nyerj egyet a 2 db Gamer Egér közül!
+            </h1>
+            <p class="text-slate-400 mt-2">Add meg az adataidat, és vegyél részt a sorsoláson teljesen ingyen.</p>
+        </div>
+
+        <!-- Termék Kép és Opcionális Videó -->
+        <div class="mb-8 space-y-4">
+            <div class="relative rounded-xl overflow-hidden border border-slate-700 bg-slate-900 flex justify-center">
+                <!-- CSERÉLD LE A KÉP LINKJÉT A SAJÁTODRA -->
+                <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80" 
+                     alt="Nyeremény Gamer Egér" 
+                     class="max-h-72 object-cover w-full">
+                <div class="absolute bottom-3 right-3 bg-slate-900/80 backdrop-blur px-3 py-1 rounded-lg text-sm font-semibold text-cyan-400 border border-cyan-500/30">
+                    🎁 2 db kerül kisorsolásra!
+                </div>
+            </div>
+
+            <!-- OPCIONÁLIS VIDEÓ: Ha szeretnél videót, töröld ki a '<!--' és '-->' jeleket alóluk! -->
+            <!--
+            <div class="aspect-video rounded-xl overflow-hidden border border-slate-700">
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/VIDEÓ_ID_IDE" frameborder="0" allowfullscreen></iframe>
+            </div>
+            -->
+        </div>
+
+        <!-- Statisztika és Visszaszámláló -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            <!-- Jelentkezők száma -->
+            <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-4 text-center flex flex-col justify-center">
+                <span class="text-slate-400 text-sm uppercase tracking-wider">Eddigi jelentkezők</span>
+                <span id="participant-count" class="text-4xl font-black text-cyan-400 mt-1">...</span>
+                <span class="text-xs text-slate-500 mt-1">A nevek a sorsolásig rejtve maradnak</span>
+            </div>
+
+            <!-- Visszaszámláló -->
+            <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-4 text-center flex flex-col justify-center">
+                <span class="text-slate-400 text-sm uppercase tracking-wider">Sorsolásig hátralévő idő</span>
+                <div id="countdown" class="text-2xl font-bold text-indigo-400 mt-2 font-mono">
+                    Betöltés...
+                </div>
+            </div>
+        </div>
+
+        <!-- Jelentkezési űrlap -->
+        <form id="giveaway-form" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1">Teljes neved (vagy beceneved)</label>
+                <input type="text" id="name" required placeholder="Pl. Kovács János"
+                       class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-indigo-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-slate-300 mb-1">E-mail címed (ide küldjük az értesítést, ha nyertél)</label>
+                <input type="email" id="email" required placeholder="pelda@email.hu"
+                       class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-indigo-500">
+            </div>
+
+            <div class="flex items-start gap-2 pt-1">
+                <input type="checkbox" id="gdpr" required class="mt-1 rounded bg-slate-900 border-slate-700 text-indigo-600">
+                <label for="gdpr" class="text-xs text-slate-400">
+                    Elfogadom a játékszabályzatot és hozzájárulok, hogy az adataimat kizárólag a sorsolás és a nyeremény átadása céljából kezeljék.
+                </label>
+            </div>
+
+            <button type="submit" id="submit-btn"
+                    class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 font-bold text-white shadow-lg transition transform active:scale-95">
+                Jelentkezem a sorsolásra!
+            </button>
+        </form>
+
+        <!-- Visszajelző üzenet és Megosztás gomb (alapból rejtett) -->
+        <div id="status-message" class="hidden mt-6 p-4 rounded-xl text-center"></div>
+
+        <div id="share-box" class="hidden mt-4 text-center">
+            <button onclick="copyLink()" class="text-sm bg-slate-700 hover:bg-slate-600 text-slate-200 px-4 py-2 rounded-lg transition">
+                🔗 Játék linkjének másolása (Oszd meg barátaiddal!)
+            </button>
+        </div>
+
+        <!-- TITKOS ADMIN SORSOLÓ PANEL (Csak ?admin=true esetén látszik) -->
+        <div id="admin-panel" class="hidden mt-10 pt-6 border-t border-slate-700">
+            <h3 class="text-lg font-bold text-amber-400 mb-2">👑 Admin Sorsoló Panel</h3>
+            <p class="text-xs text-slate-400 mb-4">Kattints a gombra 2 véletlenszerű nyertes kisorsolásához az adatbázisból.</p>
+            <button id="draw-btn" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2 px-4 rounded-lg">
+                🎲 2 Nyertes Kisorsolása
+            </button>
+            <div id="winners-result" class="mt-4 space-y-2 text-sm"></div>
+        </div>
+
+    </div>
+
+    <!-- Firebase SDK betöltése -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, increment, onSnapshot, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // 1. IDE MÁSOLD A SAJÁT FIREBASE CONFIGODAT:
+        const firebaseConfig = {
+            apiKey: "IDE_IRD_AZ_API_KULCSOT",
+            authDomain: "PROJEKT_ID.firebaseapp.com",
+            projectId: "PROJEKT_ID",
+            storageBucket: "PROJEKT_ID.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef"
+        };
+
+        // 2. IDE ÁLLÍTSD BE A SORSOLÁS IDŐPONTJÁT (ÉV-HÓNAP-NAP T ÓRA:PERC:MÁSODPERC):
+        const END_DATE = new Date("2026-12-10T20:00:00").getTime();
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- VISSZASZÁMLÁLÓ LOGIKA ---
+        const countdownEl = document.getElementById("countdown");
+        const formEl = document.getElementById("giveaway-form");
+        const submitBtn = document.getElementById("submit-btn");
+
+        const timer = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = END_DATE - now;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                countdownEl.innerHTML = "<span class='text-rose-400'>A jelentkezés lezárult!</span>";
+                submitBtn.disabled = true;
+                submitBtn.classList.add("opacity-50", "cursor-not-allowed");
+                submitBtn.innerText = "Lezárult";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownEl.innerText = `${days}n ${hours}ó ${minutes}p ${seconds}mp`;
+        }, 1000);
+
+        // --- ÉLŐ SZÁMLÁLÓ FIGYELÉSE ---
+        const counterRef = doc(db, "stats", "counter");
+        onSnapshot(counterRef, (docSnap) => {
+            if (docSnap.exists()) {
+                document.getElementById("participant-count").innerText = docSnap.data().total || 0;
+            } else {
+                document.getElementById("participant-count").innerText = "0";
+            }
+        });
+
+        // --- JELENTKEZÉS BEKÜLDÉSE ---
+        formEl.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim().toLowerCase();
+            const statusEl = document.getElementById("status-message");
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Feldolgozás...";
+
+            try {
+                // Ellenőrizzük, hogy létezik-e már ez az e-mail
+                const entryRef = doc(db, "entries", email);
+                const entrySnap = await getDoc(entryRef);
+
+                if (entrySnap.exists()) {
+                    throw new Error("Ezzel az e-mail címmel már jelentkeztél a játékra!");
+                }
+
+                // Új jelentkező mentése
+                await setDoc(entryRef, {
+                    name: name,
+                    email: email,
+                    timestamp: new Date().toISOString()
+                });
+
+                // Számláló növelése (+1)
+                await setDoc(counterRef, { total: increment(1) }, { merge: true });
+
+                // Siker üzenet
+                formEl.classList.add("hidden");
+                statusEl.className = "mt-6 p-4 rounded-xl text-center bg-emerald-900/50 border border-emerald-500 text-emerald-200";
+                statusEl.innerHTML = `🎉 <strong>Sikeres jelentkezés, ${name}!</strong><br>Sok sikert a sorsoláshoz!`;
+                statusEl.classList.remove("hidden");
+                document.getElementById("share-box").classList.remove("hidden");
+
+            } catch (error) {
+                statusEl.className = "mt-6 p-4 rounded-xl text-center bg-rose-900/50 border border-rose-500 text-rose-200";
+                statusEl.innerText = error.message || "Hiba történt a jelentkezés során.";
+                statusEl.classList.remove("hidden");
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Jelentkezem a sorsolásra!";
+            }
+        });
+
+        // --- ADMIN SORSOLÁS (?admin=true) ---
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('admin') === 'true') {
+            document.getElementById('admin-panel').classList.remove('hidden');
+            
+            document.getElementById('draw-btn').addEventListener('click', async () => {
+                const querySnapshot = await getDocs(collection(db, "entries"));
+                const participants = [];
+                querySnapshot.forEach((doc) => participants.push(doc.data()));
+
+                if (participants.length < 2) {
+                    alert("Nincs elég jelentkező a 2 egér kisorsolásához!");
+                    return;
+                }
+
+                // Kriptográfiailag biztonságos véletlenszerű keverés (Fisher-Yates + crypto)
+                for (let i = participants.length - 1; i > 0; i--) {
+                    const array = new Uint32Array(1);
+                    window.crypto.getRandomValues(array);
+                    const j = array[0] % (i + 1);
+                    [participants[i], participants[j]] = [participants[j], participants[i]];
+                }
+
+                const winner1 = participants[0];
+                const winner2 = participants[1];
+
+                document.getElementById('winners-result').innerHTML = `
+                    <div class="p-3 bg-slate-900 rounded border border-amber-500/50">
+                        🏆 <strong>1. Nyertes:</strong> ${winner1.name} (${winner1.email})
+                    </div>
+                    <div class="p-3 bg-slate-900 rounded border border-amber-500/50">
+                        🏆 <strong>2. Nyertes:</strong> ${winner2.name} (${winner2.email})
+                    </div>
+                `;
+            });
+        }
+    </script>
+
+    <script>
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href);
+            alert("Link vágólapra másolva!");
+        }
+    </script>
+</body>
+</html>
