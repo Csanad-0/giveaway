@@ -3,118 +3,124 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Egér-sorsolás: 2 egér, 2 nyertes</title>
+<title>Két egér, két nyertes</title>
 <style>
   :root {
-    --bg: #dde4de;
-    --paper: #f6f7f3;
-    --ink: #1b2420;
-    --muted: #55605a;
-    --accent: #1f4fa3;
-    --accent-ink: #ffffff;
-    --ok: #1d6b3a;
-    --err: #a3261f;
-    --line: #1b2420;
+    color-scheme: dark;
+    --bg: #0f1120;
+    --panel: #181b33;
+    --panel2: #222750;
+    --line: #2a2f5a;
+    --ink: #eceefb;
+    --muted: #9ba1c7;
+    --yellow: #f2c14e;
+    --coral: #ee7b5d;
+    --peri: #8b95ff;
+    --mint: #7fd1ae;
+    --r: 24px;
   }
   * { box-sizing: border-box; }
-  html { scroll-padding-top: 1rem; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 Inter, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-  h1 {
-    font-size: clamp(2rem, 6vw, 3.25rem);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    font-weight: 800;
-    margin: 0 0 .75rem;
-    max-width: 14em;
-  }
-  h2 { font-size: 1.15rem; margin: 0 0 .5rem; }
-  .lead { font-size: 1.1rem; color: var(--muted); max-width: 36em; margin: 0 0 2rem; }
+  main { max-width: 1040px; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem) 1.25rem 4rem; }
 
-  .prizes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
-  .prize { background: var(--paper); border: 2px solid var(--line); border-radius: 4px; margin: 0; }
+  h1 { font-size: clamp(2.6rem, 8vw, 5.5rem); line-height: .98; letter-spacing: -.045em; font-weight: 800; margin: 0 0 1.25rem; }
+  .lead { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--muted); max-width: 34em; margin: 0 0 clamp(2rem, 5vw, 3.5rem); }
+
+  .prizes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .prize { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: .6rem .6rem 1rem; }
   .prize .ph {
-    aspect-ratio: 4 / 3; background: #c9d1cb; display: flex; align-items: center; justify-content: center;
-    border-bottom: 2px solid var(--line); overflow: hidden; color: var(--muted); font-size: .9rem;
+    aspect-ratio: 1 / 1; border-radius: calc(var(--r) - 8px); overflow: hidden;
+    display: flex; align-items: center; justify-content: center; color: #17142b; font-size: .95rem;
   }
-  .prize img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .prize figcaption { padding: .75rem 1rem 1rem; }
-  .prize strong { display: block; font-size: 1.05rem; }
-  .prize span { color: var(--muted); font-size: .92rem; }
-  .rule { color: var(--muted); font-size: .95rem; margin: 0 0 2rem; }
+  .prize:nth-child(1) .ph { background: var(--yellow); }
+  .prize:nth-child(2) .ph { background: var(--coral); }
+  .prize img { width: 100%; height: 100%; object-fit: contain; padding: 8%; mix-blend-mode: multiply; display: block; }
+  .prize figcaption { padding: .9rem .7rem 0; }
+  .prize strong { display: block; font-size: 1.2rem; letter-spacing: -.01em; }
+  .prize span { color: var(--muted); font-size: .95rem; }
+  .rule { color: var(--muted); margin: 1.25rem 0 0; max-width: 40em; }
 
-  .video { margin-bottom: 2rem; aspect-ratio: 16 / 9; border: 2px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .video { margin-top: 1.5rem; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: var(--panel); border: 1px solid var(--line); }
   .video iframe { width: 100%; height: 100%; border: 0; }
 
-  .stats { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; margin-bottom: 2rem; }
-  .stat { background: var(--paper); border: 2px solid var(--line); border-radius: 4px; padding: .9rem 1rem; }
-  .stat .label { color: var(--muted); font-size: .9rem; }
-  .stat .value { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
-  .stat .note { color: var(--muted); font-size: .8rem; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: clamp(2rem, 5vw, 3.5rem); align-items: stretch; }
+  .stats { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+  .stats .label { color: var(--muted); font-size: .95rem; }
+  .big { font-size: clamp(3.5rem, 9vw, 5.5rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--yellow); }
+  .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: .6rem; }
+  .cd div { background: var(--panel2); border-radius: 16px; padding: .7rem .4rem; text-align: center; }
+  .cd b { display: block; font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .cd span { color: var(--muted); font-size: .78rem; }
+  .closed { display: none; margin-top: .6rem; font-size: 1.6rem; font-weight: 700; color: var(--coral); }
+  .stats.is-closed .cd { display: none; }
+  .stats.is-closed .closed { display: block; }
+  .until { color: var(--muted); font-size: .85rem; margin-top: .6rem; }
 
-  form { background: var(--paper); border: 2px solid var(--line); border-radius: 4px; padding: 1.25rem; }
-  label { display: block; font-weight: 600; margin-bottom: .35rem; }
+  form { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 1.75rem; }
+  h2 { font-size: 1.5rem; letter-spacing: -.03em; margin: 0 0 1.1rem; }
+  label.l { display: block; font-weight: 600; margin-bottom: .45rem; }
   input[type=text] {
-    width: 100%; font: inherit; padding: .7rem .8rem; background: #fff; color: var(--ink);
-    border: 2px solid var(--line); border-radius: 4px;
+    width: 100%; font: inherit; padding: .95rem 1.1rem; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 16px;
   }
-  .hint { color: var(--muted); font-size: .88rem; margin: .4rem 0 1rem; }
-  .consent { display: flex; gap: .6rem; align-items: flex-start; font-size: .9rem; color: var(--muted); margin-bottom: 1rem; }
-  .consent input { margin-top: .25rem; width: 1.1rem; height: 1.1rem; accent-color: var(--accent); flex: none; }
+  input[type=text]::placeholder { color: #666c94; }
+  input[type=text]:focus { outline: none; border-color: var(--peri); }
+  .hint { color: var(--muted); font-size: .9rem; margin: .5rem 0 1.1rem; }
+  .consent { display: flex; gap: .65rem; align-items: flex-start; font-size: .9rem; color: var(--muted); margin-bottom: 1.25rem; }
+  .consent input { margin-top: .25rem; width: 1.1rem; height: 1.1rem; accent-color: var(--yellow); flex: none; }
   button {
-    font: inherit; font-weight: 700; cursor: pointer; padding: .75rem 1.25rem; border-radius: 4px;
-    border: 2px solid var(--line); background: var(--accent); color: var(--accent-ink);
+    font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 999px;
+    padding: .95rem 1.6rem; background: var(--yellow); color: #17142b; width: 100%;
+    transition: background .15s;
   }
-  button:hover:not(:disabled) { background: #173f85; }
-  button.secondary { background: var(--paper); color: var(--ink); }
-  button.secondary:hover:not(:disabled) { background: #e6e9e3; }
-  button:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button:hover:not(:disabled) { background: #f7d06e; }
+  button.sec { background: var(--panel2); color: var(--ink); width: auto; padding: .7rem 1.2rem; }
+  button.sec:hover:not(:disabled) { background: #2d3366; }
+  button:disabled, input:disabled { opacity: .5; cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--peri); outline-offset: 3px; }
 
-  .msg { margin-top: 1rem; padding: .8rem 1rem; border: 2px solid; border-radius: 4px; background: var(--paper); }
-  .msg.ok { border-color: var(--ok); color: var(--ok); }
-  .msg.err { border-color: var(--err); color: var(--err); }
+  .msg { margin-top: 1rem; padding: .9rem 1.1rem; border-radius: 16px; font-weight: 500; }
+  .msg.ok { background: #12301f; color: #8be0aa; }
+  .msg.err { background: #3a1618; color: #ff9a9a; }
   .hidden { display: none !important; }
+  #share { margin-top: 1rem; }
 
-  #admin { margin-top: 3rem; padding-top: 1.5rem; border-top: 2px dashed var(--muted); }
+  #admin { margin-top: 3rem; background: var(--panel); border: 1px dashed var(--peri); border-radius: var(--r); padding: 1.75rem; }
+  #admin .row { display: flex; flex-wrap: wrap; gap: .6rem; }
+  #admin button { width: auto; }
   #winners { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .5rem; }
-  #winners li { background: var(--paper); border: 2px solid var(--line); border-radius: 4px; padding: .7rem 1rem; }
-  .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  #winners li { background: var(--panel2); border-radius: 16px; padding: .9rem 1.1rem; }
 
-  @media (max-width: 620px) {
-    .prizes, .stats { grid-template-columns: 1fr; }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    .prizes { gap: .6rem; }
+    .prize { padding: .4rem .4rem .8rem; }
   }
+  @media (prefers-reduced-motion: reduce) { button { transition: none; } }
 </style>
 </head>
 <body>
 <main>
 
-  <h1>Két egér, két nyertes</h1>
+  <h1>Két egér.<br>Két nyertes.</h1>
   <p class="lead">Barátok közti nyereményjáték. Írd be a neved, és ha a sorsoláskor téged húznak, az egyik egér a tiéd. Ingyenes, nincs több teendő.</p>
 
-  <!-- Nyeremények: cseréld a mouse1.jpg és mouse2.jpg fájlokat a saját képeidre (ugyanabba a mappába, ahol az index.html van) -->
+  <!-- Nyeremények: cseréld a mouse1.jpg és mouse2.jpg fájlokat a saját képeidre (az index.html mellé tedd őket) -->
   <div class="prizes">
     <figure class="prize">
-      <div class="ph"><img src="eger.jpg" alt="Az első nyereményegér" onerror="this.remove(); this.parentNode.textContent='eger.jpg'"></div>
-      <figcaption>
-        <strong>1. egér</strong>
-        <span>Ide írd az egér típusát.</span>
-      </figcaption>
+      <div class="ph"><img src="mouse1.jpg" alt="Az első nyereményegér" onerror="this.remove(); this.parentNode.textContent='mouse1.jpg'"></div>
+      <figcaption><strong>1. egér</strong><span>Ide írd az egér típusát.</span></figcaption>
     </figure>
     <figure class="prize">
       <div class="ph"><img src="mouse2.jpg" alt="A második nyereményegér" onerror="this.remove(); this.parentNode.textContent='mouse2.jpg'"></div>
-      <figcaption>
-        <strong>2. egér</strong>
-        <span>Ide írd az egér típusát.</span>
-      </figcaption>
+      <figcaption><strong>2. egér</strong><span>Ide írd az egér típusát.</span></figcaption>
     </figure>
   </div>
-  <p class="rule">Két külön nyertest sorsolunk: az első kihúzott nevű játékos az 1. egeret, a második a 2. egeret kapja.</p>
+  <p class="rule">Két külön nyertest sorsolunk: az először kihúzott név az 1. egeret, a másodikként kihúzott a 2. egeret kapja.</p>
 
   <!-- OPCIONÁLIS VIDEÓ: ha szeretnél bemutató videót, töröld ki az alábbi blokk körüli megjegyzésjeleket, és írd be a YouTube videó azonosítóját.
   <div class="video">
@@ -122,41 +128,48 @@
   </div>
   -->
 
-  <div class="stats">
-    <div class="stat">
-      <div class="label">Eddig jelentkezett</div>
-      <div class="value" id="count">…</div>
-      <div class="note">A nevek nem nyilvánosak.</div>
-    </div>
-    <div class="stat">
-      <div class="label">Jelentkezés vége</div>
-      <div class="value" id="countdown">…</div>
-      <div class="note" id="end-note"></div>
+  <div class="grid">
+    <section class="stats" id="stats">
+      <div>
+        <div class="label">Eddig jelentkezett</div>
+        <div class="big" id="count">…</div>
+      </div>
+      <div>
+        <div class="label">Jelentkezés vége</div>
+        <div class="cd" id="countdown" aria-live="off">
+          <div><b id="cd-d">0</b><span>nap</span></div>
+          <div><b id="cd-h">0</b><span>óra</span></div>
+          <div><b id="cd-m">0</b><span>perc</span></div>
+          <div><b id="cd-s">0</b><span>mp</span></div>
+        </div>
+        <div class="closed">A jelentkezés lezárult</div>
+        <div class="until" id="end-note"></div>
+      </div>
+    </section>
+
+    <div>
+      <form id="form" novalidate>
+        <h2>Jelentkezés</h2>
+        <label class="l" for="name">A neved</label>
+        <input type="text" id="name" maxlength="60" autocomplete="name" placeholder="Pl. Kovács János" required>
+        <p class="hint">Annyit írj, amiről a barátaid felismernek. Egy névvel egyszer lehet jelentkezni.</p>
+        <label class="consent">
+          <input type="checkbox" id="consent" required>
+          <span>Hozzájárulok, hogy a nevemet kizárólag a sorsolásra használják, és hogy utána töröljék.</span>
+        </label>
+        <button type="submit" id="submit">Jelentkezem</button>
+        <div id="msg" class="msg hidden" role="status" aria-live="polite"></div>
+      </form>
+      <div id="share" class="hidden"><button type="button" class="sec" id="copy">Link másolása</button></div>
     </div>
   </div>
-
-  <form id="form" novalidate>
-    <label for="name">A neved</label>
-    <input type="text" id="name" maxlength="60" autocomplete="name" placeholder="Pl. Kovács János" required>
-    <p class="hint">Annyit írj, amiről a barátaid felismernek. Egy névvel egyszer lehet jelentkezni.</p>
-    <label class="consent">
-      <input type="checkbox" id="consent" required>
-      <span>Hozzájárulok, hogy a nevemet kizárólag a sorsolásra használják, és a sorsolás után törölhessék.</span>
-    </label>
-    <button type="submit" id="submit">Jelentkezem</button>
-    <div id="msg" class="msg hidden" role="status" aria-live="polite"></div>
-  </form>
-
-  <p id="share" class="hidden" style="margin-top:1rem">
-    <button type="button" class="secondary" id="copy">Link másolása</button>
-  </p>
 
   <!-- Admin: csak a ?admin=true címen látszik -->
   <section id="admin" class="hidden">
     <h2>Sorsolás (admin)</h2>
-    <p class="hint">A jelentkezések listáját csak a Firebase szabályokban megadott e-mail-cím olvashatja. Jelentkezz be vele, utána húzhatsz.</p>
+    <p class="hint">A jelentkezéseket csak a Firebase szabályokban megadott e-mail-cím olvashatja. Lépj be vele, utána húzhatsz.</p>
     <div class="row">
-      <button type="button" id="login" class="secondary">Belépés Google-fiókkal</button>
+      <button type="button" id="login" class="sec">Belépés Google-fiókkal</button>
       <button type="button" id="draw" disabled>Két nyertes kisorsolása</button>
     </div>
     <p id="admin-info" class="hint"></p>
@@ -181,36 +194,12 @@
 };
 
 /* ==========================================================================
-   2. ÁLLÍTSD BE: a jelentkezés vége (helyi idő; a +01:00 a magyar téli idő)
+   2. ÁLLÍTSD BE: a jelentkezés vége (a +01:00 a magyar téli idő)
    Formátum: ÉÉÉÉ-HH-NNTÓÓ:PP:MM+01:00
    ========================================================================== */
 const END_DATE = new Date("2026-12-10T20:00:00+01:00").getTime();
 
-/* --------------------------------------------------------------------------
-   Firestore biztonsági szabályok (Firebase Console → Firestore → Rules).
-   Cseréld le az e-mail-címet a sajátodra, a dátumot a végidőre (UTC):
-
-   rules_version = '2';
-   service cloud.firestore {
-     match /databases/{db}/documents {
-       match /entries/{id} {
-         allow create: if request.time < timestamp.date(2026, 12, 10)
-                       && request.resource.data.keys().hasOnly(['name', 'createdAt'])
-                       && request.resource.data.name is string
-                       && request.resource.data.name.size() >= 2
-                       && request.resource.data.name.size() <= 60;
-         allow read: if request.auth != null
-                     && request.auth.token.email == 'te@example.com';
-         allow update, delete: if false;
-       }
-       match /stats/counter {
-         allow read: if true;
-         allow create: if request.resource.data.total == 1;
-         allow update: if request.resource.data.total == resource.data.total + 1;
-       }
-     }
-   }
-   -------------------------------------------------------------------------- */
+/* Firestore szabályok: lásd a chatben küldött kódot (Firebase Console → Firestore → Rules). */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import {
@@ -227,10 +216,7 @@ const auth = getAuth(app);
 const $ = (id) => document.getElementById(id);
 const form = $("form"), nameEl = $("name"), consentEl = $("consent"), submitBtn = $("submit"), msgEl = $("msg");
 
-function showMsg(text, kind) {
-  msgEl.textContent = text;
-  msgEl.className = "msg " + kind;
-}
+function showMsg(text, kind) { msgEl.textContent = text; msgEl.className = "msg " + kind; }
 
 /* ---------- Időzítő ---------- */
 let closed = false;
@@ -238,26 +224,21 @@ $("end-note").textContent = new Date(END_DATE).toLocaleString("hu-HU", { dateSty
 
 function lockForm() {
   closed = true;
-  nameEl.disabled = true;
-  consentEl.disabled = true;
-  submitBtn.disabled = true;
+  nameEl.disabled = true; consentEl.disabled = true; submitBtn.disabled = true;
   submitBtn.textContent = "Lezárult";
-  $("countdown").textContent = "Lezárult";
+  $("stats").classList.add("is-closed");
 }
 
 function tick() {
   const left = END_DATE - Date.now();
   if (left <= 0) { lockForm(); return false; }
-  const d = Math.floor(left / 864e5);
-  const h = Math.floor(left % 864e5 / 36e5);
-  const m = Math.floor(left % 36e5 / 6e4);
-  const s = Math.floor(left % 6e4 / 1e3);
-  $("countdown").textContent = `${d} nap ${h} óra ${m} perc ${s} mp`;
+  $("cd-d").textContent = Math.floor(left / 864e5);
+  $("cd-h").textContent = Math.floor(left % 864e5 / 36e5);
+  $("cd-m").textContent = Math.floor(left % 36e5 / 6e4);
+  $("cd-s").textContent = Math.floor(left % 6e4 / 1e3);
   return true;
 }
-if (tick()) {
-  const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000);
-}
+if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }
 
 /* ---------- Élő számláló (csak szám) ---------- */
 onSnapshot(doc(db, "stats", "counter"),
@@ -268,10 +249,9 @@ onSnapshot(doc(db, "stats", "counter"),
 /* ---------- Név normalizálása dokumentumazonosítóvá ---------- */
 function normalizeName(raw) {
   return raw
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")   // ékezetek le
-    .toLowerCase()
-    .trim()
-    .replace(/[^\p{L}\p{N}]+/gu, "-")                    // szóközök, jelek → kötőjel
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().trim()
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
     .replace(/^-+|-+$/g, "");
 }
 
@@ -290,27 +270,25 @@ form.addEventListener("submit", async (e) => {
   submitBtn.textContent = "Küldés…";
 
   try {
-    // Egy atomi művelet: a bejegyzés létrehozása és a számláló növelése együtt sikerül vagy együtt bukik.
-    // Ha az azonosító már létezik, a szabályok megtagadják a "create"-et, így az egész kötegelt írás elbukik.
+    // Atomi írás: a bejegyzés és a számláló együtt sikerül, vagy együtt bukik.
+    // Ha az azonosító már létezik, a szabályok tiltják a "create"-et, így az egész köteg elbukik.
     const batch = writeBatch(db);
     batch.set(doc(db, "entries", id), { name, createdAt: serverTimestamp() });
     batch.set(doc(db, "stats", "counter"), { total: increment(1) }, { merge: true });
     await batch.commit();
 
-    form.classList.add("hidden");
-    msgEl.classList.add("hidden");
-    $("share").classList.remove("hidden");
+    form.innerHTML = "";
     const ok = document.createElement("div");
     ok.className = "msg ok";
+    ok.style.marginTop = "0";
     ok.textContent = `Köszönjük, ${name}! A neved bekerült a sorsolásba.`;
-    form.insertAdjacentElement("afterend", ok);
+    form.append(ok);
+    $("share").classList.remove("hidden");
   } catch (err) {
     console.error(err);
-    if (err.code === "permission-denied") {
-      showMsg("Ezzel a névvel már jelentkezett valaki, vagy a jelentkezés lezárult. Ha te vagy az, nincs több teendőd.", "err");
-    } else {
-      showMsg("Nem sikerült elküldeni. Ellenőrizd a kapcsolatot, és próbáld újra.", "err");
-    }
+    showMsg(err.code === "permission-denied"
+      ? "Ezzel a névvel már jelentkezett valaki, vagy a jelentkezés lezárult."
+      : "Nem sikerült elküldeni. Ellenőrizd a kapcsolatot, és próbáld újra.", "err");
     submitBtn.disabled = false;
     submitBtn.textContent = "Jelentkezem";
   }
@@ -336,7 +314,7 @@ if (new URLSearchParams(location.search).get("admin") === "true") {
     $("admin-info").textContent = user ? "Bejelentkezve: " + user.email : "";
   });
 
-  // Elfogulatlan véletlen egész 0..max-1 (elutasításos mintavétel, hogy ne legyen modulo-torzítás)
+  // Elfogulatlan véletlen egész 0..max-1 (elutasításos mintavétel, nincs modulo-torzítás)
   function randInt(max) {
     const buf = new Uint32Array(1);
     const limit = Math.floor(0x100000000 / max) * max;
