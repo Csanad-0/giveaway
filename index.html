@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Két egér, két nyertes</title>
+<title>Two mice, Two winners.</title>
 <style>
   :root {
     color-scheme: dark;
@@ -70,8 +70,6 @@
   input[type=text]::placeholder { color: #666c94; }
   input[type=text]:focus { outline: none; border-color: var(--peri); }
   .hint { color: var(--muted); font-size: .9rem; margin: .5rem 0 1.1rem; }
-  .consent { display: flex; gap: .65rem; align-items: flex-start; font-size: .9rem; color: var(--muted); margin-bottom: 1.25rem; }
-  .consent input { margin-top: .25rem; width: 1.1rem; height: 1.1rem; accent-color: var(--yellow); flex: none; }
   button {
     font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 999px;
     padding: .95rem 1.6rem; background: var(--yellow); color: #17142b; width: 100%;
@@ -106,71 +104,64 @@
 <body>
 <main>
 
-  <h1>Két egér.<br>Két nyertes.</h1>
-  <p class="lead">Barátok közti nyereményjáték. Írd be a neved, és ha a sorsoláskor téged húznak, az egyik egér a tiéd. Ingyenes, nincs több teendő.</p>
+  <h1>Two mice.<br>Two winners.</h1>
+  <p class="lead">Enter your name, and if you get pulled during the giveaway, one mouse is yours.</p>
 
-  <!-- Nyeremények: cseréld a mouse1.jpg és mouse2.jpg fájlokat a saját képeidre (az index.html mellé tedd őket) -->
   <div class="prizes">
     <figure class="prize">
-      <div class="ph"><img src="mouse1.jpg" alt="Az első nyereményegér" onerror="this.remove(); this.parentNode.textContent='mouse1.jpg'"></div>
-      <figcaption><strong>1. egér</strong><span>Ide írd az egér típusát.</span></figcaption>
+      <div class="ph"><img src="mouse1.jpg" alt="First prize mouse" onerror="this.remove(); this.parentNode.textContent='mouse1.jpg'"></div>
+      <figcaption><strong>Mouse 1</strong><span>Add the mouse model here.</span></figcaption>
     </figure>
     <figure class="prize">
-      <div class="ph"><img src="mouse2.jpg" alt="A második nyereményegér" onerror="this.remove(); this.parentNode.textContent='mouse2.jpg'"></div>
-      <figcaption><strong>2. egér</strong><span>Ide írd az egér típusát.</span></figcaption>
+      <div class="ph"><img src="mouse2.jpg" alt="Second prize mouse" onerror="this.remove(); this.parentNode.textContent='mouse2.jpg'"></div>
+      <figcaption><strong>Mouse 2</strong><span>Add the mouse model here.</span></figcaption>
     </figure>
   </div>
-  <p class="rule">Két külön nyertest sorsolunk: az először kihúzott név az 1. egeret, a másodikként kihúzott a 2. egeret kapja.</p>
 
-  <!-- OPCIONÁLIS VIDEÓ: ha szeretnél bemutató videót, töröld ki az alábbi blokk körüli megjegyzésjeleket, és írd be a YouTube videó azonosítóját.
+  <!-- OPTIONAL VIDEO: to show a video, remove the comment markers around the block below and put your YouTube video ID in the src.
   <div class="video">
-    <iframe src="https://www.youtube.com/embed/VIDEO_ID_IDE" title="Az egerek bemutatója" allowfullscreen loading="lazy"></iframe>
+    <iframe src="https://www.youtube.com/embed/VIDEO_ID_IDE" title="Showcase of the mice" allowfullscreen loading="lazy"></iframe>
   </div>
   -->
 
   <div class="grid">
     <section class="stats" id="stats">
       <div>
-        <div class="label">Eddig jelentkezett</div>
+        <div class="label">Applied so far</div>
         <div class="big" id="count">…</div>
       </div>
       <div>
-        <div class="label">Jelentkezés vége</div>
+        <div class="label">End of registration</div>
         <div class="cd" id="countdown" aria-live="off">
-          <div><b id="cd-d">0</b><span>nap</span></div>
-          <div><b id="cd-h">0</b><span>óra</span></div>
-          <div><b id="cd-m">0</b><span>perc</span></div>
-          <div><b id="cd-s">0</b><span>mp</span></div>
+          <div><b id="cd-d">0</b><span>days</span></div>
+          <div><b id="cd-h">0</b><span>hours</span></div>
+          <div><b id="cd-m">0</b><span>min</span></div>
+          <div><b id="cd-s">0</b><span>sec</span></div>
         </div>
-        <div class="closed">A jelentkezés lezárult</div>
+        <div class="closed">Registration has closed</div>
         <div class="until" id="end-note"></div>
       </div>
     </section>
 
     <div>
       <form id="form" novalidate>
-        <h2>Jelentkezés</h2>
-        <label class="l" for="name">A neved</label>
-        <input type="text" id="name" maxlength="60" autocomplete="name" placeholder="Pl. Kovács János" required>
-        <p class="hint">Annyit írj, amiről a barátaid felismernek. Egy névvel egyszer lehet jelentkezni.</p>
-        <label class="consent">
-          <input type="checkbox" id="consent" required>
-          <span>Hozzájárulok, hogy a nevemet kizárólag a sorsolásra használják, és hogy utána töröljék.</span>
-        </label>
-        <button type="submit" id="submit">Jelentkezem</button>
+        <h2>Application</h2>
+        <label class="l" for="name">Your name</label>
+        <input type="text" id="name" maxlength="60" autocomplete="name" placeholder="name" required>
+        <p class="hint">Write only enough to recognize you.</p>
+        <button type="submit" id="submit">Join</button>
         <div id="msg" class="msg hidden" role="status" aria-live="polite"></div>
       </form>
-      <div id="share" class="hidden"><button type="button" class="sec" id="copy">Link másolása</button></div>
+      <div id="share" class="hidden"><button type="button" class="sec" id="copy">Copy link</button></div>
     </div>
   </div>
 
-  <!-- Admin: csak a ?admin=true címen látszik -->
   <section id="admin" class="hidden">
-    <h2>Sorsolás (admin)</h2>
-    <p class="hint">A jelentkezéseket csak a Firebase szabályokban megadott e-mail-cím olvashatja. Lépj be vele, utána húzhatsz.</p>
+    <h2>Draw (admin)</h2>
+    <p class="hint">Only the e-mail address set in your Firebase rules can read the entries. Sign in with it, then draw.</p>
     <div class="row">
-      <button type="button" id="login" class="sec">Belépés Google-fiókkal</button>
-      <button type="button" id="draw" disabled>Két nyertes kisorsolása</button>
+      <button type="button" id="login" class="sec">Sign in with Google</button>
+      <button type="button" id="draw" disabled>Draw two winners</button>
     </div>
     <p id="admin-info" class="hint"></p>
     <ul id="winners"></ul>
@@ -180,10 +171,9 @@
 
 <script type="module">
 /* ==========================================================================
-   1. ÁLLÍTSD BE: Firebase konfiguráció
-   Firebase Console → Project settings → Your apps → Web app → SDK setup
+   1. SET THIS: Firebase config
    ========================================================================== */
-        const firebaseConfig = {
+const firebaseConfig = {
   apiKey: "AIzaSyBK_Qc_a65t2xOr6TI8Z5_lt7xHQGFMOmk",
   authDomain: "my-mc-launcher-server.firebaseapp.com",
   projectId: "my-mc-launcher-server",
@@ -194,12 +184,11 @@
 };
 
 /* ==========================================================================
-   2. ÁLLÍTSD BE: a jelentkezés vége (a +01:00 a magyar téli idő)
-   Formátum: ÉÉÉÉ-HH-NNTÓÓ:PP:MM+01:00
+   2. SET THIS: registration end (+01:00 is Hungarian winter time)
+   Format: YYYY-MM-DDTHH:MM:SS+01:00
    ========================================================================== */
 const END_DATE = new Date("2026-12-10T20:00:00+01:00").getTime();
 
-/* Firestore szabályok: lásd a chatben küldött kódot (Firebase Console → Firestore → Rules). */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 import {
@@ -214,18 +203,18 @@ const db = getFirestore(app);
 const auth = getAuth(app);
 
 const $ = (id) => document.getElementById(id);
-const form = $("form"), nameEl = $("name"), consentEl = $("consent"), submitBtn = $("submit"), msgEl = $("msg");
+const form = $("form"), nameEl = $("name"), submitBtn = $("submit"), msgEl = $("msg");
 
 function showMsg(text, kind) { msgEl.textContent = text; msgEl.className = "msg " + kind; }
 
-/* ---------- Időzítő ---------- */
+/* ---------- Timer ---------- */
 let closed = false;
-$("end-note").textContent = new Date(END_DATE).toLocaleString("hu-HU", { dateStyle: "long", timeStyle: "short" });
+$("end-note").textContent = new Date(END_DATE).toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" });
 
 function lockForm() {
   closed = true;
-  nameEl.disabled = true; consentEl.disabled = true; submitBtn.disabled = true;
-  submitBtn.textContent = "Lezárult";
+  nameEl.disabled = true; submitBtn.disabled = true;
+  submitBtn.textContent = "Closed";
   $("stats").classList.add("is-closed");
 }
 
@@ -240,13 +229,11 @@ function tick() {
 }
 if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t); }, 1000); }
 
-/* ---------- Élő számláló (csak szám) ---------- */
 onSnapshot(doc(db, "stats", "counter"),
   (snap) => { $("count").textContent = snap.exists() ? (snap.data().total || 0) : 0; },
   () => { $("count").textContent = "–"; }
 );
 
-/* ---------- Név normalizálása dokumentumazonosítóvá ---------- */
 function normalizeName(raw) {
   return raw
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -255,7 +242,7 @@ function normalizeName(raw) {
     .replace(/^-+|-+$/g, "");
 }
 
-/* ---------- Jelentkezés ---------- */
+/* ---------- Entry submission ---------- */
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (closed || Date.now() >= END_DATE) { lockForm(); return; }
@@ -263,15 +250,12 @@ form.addEventListener("submit", async (e) => {
   const name = nameEl.value.trim().replace(/\s+/g, " ");
   const id = normalizeName(name);
 
-  if (name.length < 2 || !id) { showMsg("Adj meg legalább két karakteres nevet.", "err"); return; }
-  if (!consentEl.checked) { showMsg("A jelentkezéshez el kell fogadnod a hozzájárulást.", "err"); return; }
+  if (name.length < 2 || !id) { showMsg("Enter a name with at least two characters", "err"); return; }
 
   submitBtn.disabled = true;
-  submitBtn.textContent = "Küldés…";
+  submitBtn.textContent = "Sending…";
 
   try {
-    // Atomi írás: a bejegyzés és a számláló együtt sikerül, vagy együtt bukik.
-    // Ha az azonosító már létezik, a szabályok tiltják a "create"-et, így az egész köteg elbukik.
     const batch = writeBatch(db);
     batch.set(doc(db, "entries", id), { name, createdAt: serverTimestamp() });
     batch.set(doc(db, "stats", "counter"), { total: increment(1) }, { merge: true });
@@ -281,40 +265,38 @@ form.addEventListener("submit", async (e) => {
     const ok = document.createElement("div");
     ok.className = "msg ok";
     ok.style.marginTop = "0";
-    ok.textContent = `Köszönjük, ${name}! A neved bekerült a sorsolásba.`;
+    ok.textContent = `Thanks, ${name}! You're in the draw.`;
     form.append(ok);
     $("share").classList.remove("hidden");
   } catch (err) {
     console.error(err);
     showMsg(err.code === "permission-denied"
-      ? "Ezzel a névvel már jelentkezett valaki, vagy a jelentkezés lezárult."
-      : "Nem sikerült elküldeni. Ellenőrizd a kapcsolatot, és próbáld újra.", "err");
+      ? "Someone has already entered with this name, or entries are closed."
+      : "Couldn't send your entry. Check your connection and try again.", "err");
     submitBtn.disabled = false;
-    submitBtn.textContent = "Jelentkezem";
+    submitBtn.textContent = "Join";
   }
 });
 
 $("copy").addEventListener("click", async () => {
   const url = location.origin + location.pathname;
-  try { await navigator.clipboard.writeText(url); $("copy").textContent = "Link a vágólapon"; }
-  catch { prompt("Másold ki a linket:", url); }
+  try { await navigator.clipboard.writeText(url); $("copy").textContent = "Link copied"; }
+  catch { prompt("Copy the link:", url); }
 });
 
-/* ---------- Admin (?admin=true) ---------- */
 if (new URLSearchParams(location.search).get("admin") === "true") {
   $("admin").classList.remove("hidden");
 
   $("login").addEventListener("click", async () => {
     try { await signInWithPopup(auth, new GoogleAuthProvider()); }
-    catch (err) { $("admin-info").textContent = "A bejelentkezés nem sikerült: " + err.message; }
+    catch (err) { $("admin-info").textContent = "Sign-in failed: " + err.message; }
   });
 
   onAuthStateChanged(auth, (user) => {
     $("draw").disabled = !user;
-    $("admin-info").textContent = user ? "Bejelentkezve: " + user.email : "";
+    $("admin-info").textContent = user ? "Signed in as " + user.email : "";
   });
 
-  // Elfogulatlan véletlen egész 0..max-1 (elutasításos mintavétel, nincs modulo-torzítás)
   function randInt(max) {
     const buf = new Uint32Array(1);
     const limit = Math.floor(0x100000000 / max) * max;
@@ -322,7 +304,6 @@ if (new URLSearchParams(location.search).get("admin") === "true") {
     return buf[0] % max;
   }
 
-  // Fisher–Yates keverés
   function shuffle(arr) {
     for (let i = arr.length - 1; i > 0; i--) {
       const j = randInt(i + 1);
@@ -338,21 +319,20 @@ if (new URLSearchParams(location.search).get("admin") === "true") {
       const snap = await getDocs(collection(db, "entries"));
       const people = snap.docs.map((d) => d.data().name);
       if (people.length < 2) {
-        $("admin-info").textContent = `Csak ${people.length} jelentkező van, legalább 2 kell.`;
+        $("admin-info").textContent = `Only ${people.length} entries so far, at least 2 are needed.`;
         return;
       }
-      // Az azonosítók egyediek, így a keverés első két eleme két különböző ember.
       const [w1, w2] = shuffle(people);
-      [["1. egér nyertese", w1], ["2. egér nyertese", w2]].forEach(([label, who]) => {
+      [["Mouse 1 winner", w1], ["Mouse 2 winner", w2]].forEach(([label, who]) => {
         const li = document.createElement("li");
         const b = document.createElement("strong");
         b.textContent = label + ": ";
         li.append(b, document.createTextNode(who));
         list.append(li);
       });
-      $("admin-info").textContent = `Sorsolva ${people.length} jelentkezőből.`;
+      $("admin-info").textContent = `Drawn from ${people.length} entries.`;
     } catch (err) {
-      $("admin-info").textContent = "A jelentkezők nem olvashatók. Ellenőrizd a bejelentkezést és a szabályokat.";
+      $("admin-info").textContent = "Couldn't read the entries. Check that you're signed in and the Firestore rules.";
       console.error(err);
     }
   });
